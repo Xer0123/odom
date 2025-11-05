@@ -1,0 +1,56 @@
+ekf_filter_node:
+  ros__parameters:
+
+    use_sim_time: false
+    frequency: 30.0
+    sensor_timeout: 0.1
+    two_d_mode: false
+
+    publish_tf: true
+    publish_acceleration: false
+    print_diagnostics: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    # --- Visual Odometry input ---
+    odom0: /odom
+    odom0_config: [true,  true,  true,
+                   true,  true,  true,
+                   true,  true,  true,
+                   true,  true,  true,
+                   false, false, false]
+    odom0_queue_size: 5
+    odom0_differential: false
+    odom0_relative: false
+
+    # --- IMU input ---
+    imu0: /imu
+    imu0_config: [false, false, false,
+                  true,  true,  true,
+                  false, false, false,
+                  true,  true,  true,
+                  true,  true,  true]
+    imu0_queue_size: 10
+    imu0_differential: false
+    imu0_relative: true
+    imu0_remove_gravitational_acceleration: true
+
+    # --- Process noise (diagonal only for simplicity) ---
+    process_noise_covariance: [0.05, 0.0, 0.0, 0.0, 0.0, 0.0,
+                               0.0, 0.05, 0.0, 0.0, 0.0, 0.0,
+                               0.0, 0.0, 0.05, 0.0, 0.0, 0.0,
+                               0.0, 0.0, 0.0, 0.03, 0.0, 0.0,
+                               0.0, 0.0, 0.0, 0.0, 0.03, 0.0,
+                               0.0, 0.0, 0.0, 0.0, 0.0, 0.03]
+
+    # --- Initial covariance (identity * small number) ---
+    initial_estimate_covariance: [
+      0.000000001, 0.0, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.000000001, 0.0, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.000000001, 0.0, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.000000001, 0.0, 0.0,
+      0.0, 0.0, 0.0, 0.0, 0.000000001, 0.0,
+      0.0, 0.0, 0.0, 0.0, 0.0, 0.000000001]
